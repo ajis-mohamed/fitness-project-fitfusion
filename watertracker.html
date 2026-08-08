@@ -11,35 +11,66 @@
 <body>
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <img src="./images/logo.png" alt="" class="logo">
-            <div>
-                <h3>FitFusion</h3>
-                <p>Premium SaaS</p>
-            </div>
+    <aside class="side-nav">
+        <div class="nav-header">
+            <h1 class="nav-brand">FitFusion Pro</h1>
+            <p class="nav-tier">Elite Member</p>
         </div>
 
+        <!-- Navigation Links -->
         <nav class="nav-links">
-            <a href="#" class="nav-item">
-                Dashboard
+            <a href="#" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                </svg>
+                <span>Dashboard</span>
             </a>
-            <a href="#" class="nav-item">
-                Workouts
+
+            <a href="#" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <span>Workouts</span>
             </a>
-            <a href="#" class="nav-item active">
-                Goal & Water Tracker
+
+            <a href="./meal-planner/meal-planner.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 13h6v6H9z" />
+                </svg>
+                <span>Diet Plan</span>
             </a>
-            <a href="#" class="nav-item">
-                Diet Plan
+
+            <!-- Active Page -->
+            <a href="./watertracker.html" class="nav-link active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 1C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 7 15.5 7 14 7.67 14 8.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 7 8.5 7 7 7.67 7 8.5 7.67 10 8.5 10zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+                </svg>
+                <span>Goal & Water Tracker</span>
             </a>
-            <a href="#" class="nav-item">
-                Analytics
+
+            <a href="#" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.3-1.54c-.3-.36-.77-.56-1.25-.56-.98 0-1.62.96-1.2 1.8l2.05 3.42c.3.5.84.81 1.42.81.58 0 1.12-.31 1.42-.81l4.6-5.88c.42-.84-.22-1.8-1.2-1.8-.48 0-.95.2-1.25.56z" />
+                </svg>
+                <span>Analytics</span>
             </a>
-            <a href="#" class="nav-item">
-                Settings
+
+            <a href="#" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.64l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.09-.47 0-.59.22L2.74 8.87c-.12.22-.07.5.12.64l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.64l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.5-.12-.64l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                </svg>
+                <span>Settings</span>
             </a>
         </nav>
+
+        <!-- Premium Button -->
+        <div class="nav-footer">
+            <button class="btn-premium">Upgrade to Premium</button>
+        </div>
     </aside>
 
     <!-- MAIN CONTENT -->

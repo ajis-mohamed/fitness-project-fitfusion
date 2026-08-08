@@ -1,5 +1,3 @@
-
-
 :root {
     /* Colors */
     --color-primary: #2563eb;
@@ -13,12 +11,12 @@
     --color-bg-light: #f8f9fa;
     --color-border: rgba(195, 198, 215, 0.3);
     --color-border-light: rgba(195, 198, 215, 0.5);
-    
+
     /* Glass effect colors */
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.5);
     --glass-border-subtle: rgba(255, 255, 255, 0.2);
-    
+
     /* Spacing */
     --spacing-xs: 4px;
     --spacing-sm: 8px;
@@ -27,22 +25,22 @@
     --spacing-xl: 24px;
     --spacing-2xl: 32px;
     --spacing-3xl: 40px;
-    
+
     /* Border Radius */
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-full: 9999px;
-    
+
     /* Typography */
     --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-    
+
     /* Shadows */
     --shadow-sm: 0px 4px 15px -3px rgba(37, 99, 235, 0.1);
     --shadow-md: 0px 10px 40px -10px rgba(37, 99, 235, 0.08);
     --shadow-lg: 0px 20px 50px -10px rgba(37, 99, 235, 0.15);
-    
+
     /* Transitions */
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -54,6 +52,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 html {
@@ -101,131 +100,123 @@ img {
     display: grid;
     grid-template-columns: 256px 1fr;
     min-height: 100vh;
-    background: 
+    background:
         radial-gradient(circle at 256px 652px, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0) 25%),
         radial-gradient(circle at 1452px 391px, rgba(6, 182, 212, 0.05) 0%, rgba(6, 182, 212, 0) 25%),
         linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
 }
 
 
+/* Sidebar Container */
 .side-nav {
-    position: fixed;
-    left: 0;
-    top: 0;
+    width: 250px;
     height: 100vh;
-    width: 256px;
-    backdrop-filter: blur(20px);
-    background: rgba(234, 237, 255, 0.8);
-    border-right: 1px solid rgba(195, 198, 215, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #f4f6fb;
+    /* Light soft blue-grey matching the page background */
+    border-right: 1px solid #e2e8f0;
     display: flex;
     flex-direction: column;
-    padding: 0;
-    box-shadow: 0px 10px 15px -3px rgba(0, 74, 198, 0.1),
-                0px 4px 6px -4px rgba(0, 74, 198, 0.1);
-    z-index: 100;
+    padding: 32px 20px 24px 20px;
+    box-sizing: border-box;
+    z-index: 1000;
 }
 
+/* Brand Header Spacing */
 .nav-header {
-    padding: var(--spacing-lg);
-    border-bottom: 1px solid rgba(195, 198, 215, 0.2);
+    margin-bottom: 36px;
+    padding-left: 12px;
 }
 
 .nav-brand {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
-    color: var(--color-primary);
-    margin-bottom: var(--spacing-sm);
-    line-height: 32px;
+    color: #2563eb;
+    /* Primary brand blue */
+    margin: 0;
+    letter-spacing: -0.3px;
 }
 
 .nav-tier {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+    color: #94a3b8;
     letter-spacing: 1.2px;
-    color: var(--color-text-secondary);
     text-transform: uppercase;
-    font-family: var(--font-mono);
+    margin-top: 6px;
 }
 
-.nav-profile {
-    padding: var(--spacing-lg);
-    border-bottom: 1px solid rgba(195, 198, 215, 0.2);
-}
-
-.profile-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-full);
-    border: 2px solid var(--color-primary);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.profile-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
+/* Navigation Links Container */
 .nav-links {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-lg);
-    overflow-y: auto;
+    gap: 12px;
+    /* Extra breathing room between items */
+    flex: 1;
 }
 
+/* Individual Links */
 .nav-link {
     display: flex;
     align-items: center;
-    gap: var(--spacing-lg);
-    padding: var(--spacing-lg) var(--spacing-md);
-    border-radius: var(--radius-md);
-    color: var(--color-text-secondary);
-    font-weight: 500;
-    font-size: 16px;
-    transition: all var(--transition-base);
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
 }
 
 .nav-link:hover {
-    color: var(--color-primary);
-    background: rgba(37, 99, 235, 0.05);
+    color: #2563eb;
+    background-color: #e2e8f0;
 }
 
+/* Active Link State */
 .nav-link.active {
-    background: var(--color-primary);
-    color: white;
+    background-color: #2563eb;
+    /* Vibrant primary blue */
+    color: #ffffff;
     font-weight: 600;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    /* Subtle glowing shadow */
 }
 
+/* SVG Icons */
 .nav-icon {
     width: 20px;
     height: 20px;
-    color: currentColor;
+    flex-shrink: 0;
 }
 
+/* Bottom Footer & Premium Button */
 .nav-footer {
-    padding: var(--spacing-lg);
-    border-top: 1px solid rgba(195, 198, 215, 0.2);
+    margin-top: auto;
+    padding-top: 20px;
 }
 
 .btn-premium {
     width: 100%;
-    padding: var(--spacing-lg);
-    border-radius: var(--radius-md);
-    background: linear-gradient(134.99deg, rgb(37, 99, 235) 0%, rgb(6, 182, 212) 100%);
-    color: white;
-    font-weight: 600;
-    font-size: 16px;
-    box-shadow: 0px 4px 15px -3px rgba(37, 99, 235, 0.3);
+    padding: 14px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #00a3e0 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 163, 224, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-premium:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 25px -5px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 6px 18px rgba(0, 163, 224, 0.4);
 }
 
 
@@ -328,8 +319,6 @@ img {
     flex-direction: column;
     gap: var(--spacing-2xl);
 }
-
-/
 
 .card {
     backdrop-filter: blur(10px);
@@ -1089,7 +1078,7 @@ img {
         gap: var(--spacing-lg);
     }
 
-.recipes-carousel {
+    .recipes-carousel {
         gap: var(--spacing-lg);
         grid-template-columns: 1fr;
     }
@@ -1125,13 +1114,14 @@ img {
     }
 }
 
-   
+
 
 @keyframes slideUp {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1142,6 +1132,7 @@ img {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -1223,6 +1214,7 @@ img {
         opacity: 0;
         transform: scale(0.95) translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: scale(1) translateY(0);
@@ -1447,7 +1439,7 @@ img {
         flex-direction: column;
     }
 
-.btn-cancel,
+    .btn-cancel,
     .btn-save {
         width: 100%;
     }
@@ -1568,9 +1560,17 @@ img {
 }
 
 @keyframes heartPop {
-    0% { transform: scale(0.6); }
-    60% { transform: scale(1.3); }
-    100% { transform: scale(1.15); }
+    0% {
+        transform: scale(0.6);
+    }
+
+    60% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
 }
 
 .recipe-modal {
@@ -1775,9 +1775,17 @@ img {
     transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.fill-protein { background: var(--color-primary); }
-.fill-carbs { background: var(--color-secondary); }
-.fill-fat { background: var(--color-accent-orange); }
+.fill-protein {
+    background: var(--color-primary);
+}
+
+.fill-carbs {
+    background: var(--color-secondary);
+}
+
+.fill-fat {
+    background: var(--color-accent-orange);
+}
 
 /* Ingredients & Instructions */
 .recipe-modal-details {
@@ -1893,7 +1901,7 @@ img {
         padding-bottom: var(--spacing-xs);
     }
 
-.filter-btn {
+    .filter-btn {
         flex-shrink: 0;
     }
 }
@@ -1921,6 +1929,7 @@ img {
         opacity: 0;
         transform: translateX(-50%) translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
