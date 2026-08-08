@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFusion - Smart Fitness Dashboard</title>
+    <link rel="stylesheet" href="./dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <sidebar>
+        <div class="logo">
+            <h2>FitFusion</h2>
+            <p>Elite Fitness</p>
+        </div>
+
+        <nav class="nav-links">
+            <!-- Active Page: Dashboard -->
+            <a href="./dashboard.html" class="nav-link active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="./workouts.html" class="nav-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M11.3 19.8L9.9 18.4L13.45 14.85L4.95 6.35L1.4 9.9L0 8.5L1.4 7.05L0 5.65L2.1 3.55L0.7 2.1L2.1 0.7L3.55 2.1L5.65 0L7.05 1.4L8.5 0L9.9 1.4L6.35 4.95L14.85 13.45L18.4 9.9L19.8 11.3L18.4 12.75L19.8 14.15L17.7 16.25L19.1 17.7L17.7 19.1L16.25 17.7L14.15 19.8L12.75 18.4L11.3 19.8Z"
+                        fill="currentColor" />
+                </svg>
+
+                <span>Workouts</span>
+            </a>
+
+            <a href="./meal-planner/meal-planner.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M1.4 18L0 16.6L10.25 6.35C9.95 5.65 9.90833 4.85833 10.125 3.975C10.3417 3.09167 10.8167 2.3 11.55 1.6C12.4333 0.716667 13.4167 0.2 14.5 0.05C15.5833 -0.1 16.4667 0.166667 17.15 0.85C17.8333 1.53333 18.1 2.41667 17.95 3.5C17.8 4.58333 17.2833 5.56667 16.4 6.45C15.7 7.18333 14.9083 7.65833 14.025 7.875C13.1417 8.09167 12.35 8.05 11.65 7.75L10.4 9L18 16.6L16.6 18L9 10.45L1.4 18ZM4.35 9.45L1.35 6.45C0.45 5.55 0 4.475 0 3.225C0 1.975 0.45 0.9 1.35 0L7.55 6.25L4.35 9.45Z"
+                        fill="currentColor" />
+                </svg>
+
+                <span>Diet Plan</span>
+            </a>
+
+            <a href="./watertracker.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 1C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 7 15.5 7 14 7.67 14 8.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 7 8.5 7 7 7.67 7 8.5 7.67 10 8.5 10zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+                </svg>
+                <span>Goal & Water Tracker</span>
+            </a>
+
+            <a href="./analytics.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.3-1.54c-.3-.36-.77-.56-1.25-.56-.98 0-1.62.96-1.2 1.8l2.05 3.42c.3.5.84.81 1.42.81.58 0 1.12-.31 1.42-.81l4.6-5.88c.42-.84-.22-1.8-1.2-1.8-.48 0-.95.2-1.25.56z" />
+                </svg>
+                <span>Analytics</span>
+            </a>
+
+            <a href="./settings.html" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.64l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.09-.47 0-.59.22L2.74 8.87c-.12.22-.07.5.12.64l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.64l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.5-.12-.64l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button class="premium-btn">Upgrade to Premium</button>
+    </sidebar>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+
+        <!-- Header Section -->
+        <header class="page-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back, Alex. Ready to crush it?</p>
+                </div>
+                <div class="header-buttons">
+                    <button class="icon-button notification-btn" title="Notifications">
+                        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                            <path
+                                d="M8 19c.6 0 1-.4 1-1h-2c0 .6.4 1 1 1zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V0h-3v1.68C3.64 2.36 2 4.93 2 8v5l-2 2v1h16v-1l-2-2z"
+                                fill="currentColor" />
+                        </svg>
+                    </button>
+                    <button class="icon-button settings-btn" title="Settings">
+                        <svg width="18" height="20" viewBox="0 0 18 20" fill="none">
+                            <path
+                                d="M9 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+                                fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-main">
+
+            <!-- Welcome Card -->
+            <div class="card card-welcome">
+                <div class="card-content">
+                    <div class="energy-badge">ENERGY LEVEL: HIGH</div>
+                    <h2 class="card-title-large">Unleash Your Potential</h2>
+                    <p class="card-description">You're in the top 15% of active users this week. Keep pushing your
+                        limits.</p>
+                </div>
+                <button class="btn btn-primary">
+                    Start Workout
+                    <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                        <path d="M1 4.5h7M5.5 1l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Today's Workout Card -->
+            <div class="card card-workout"
+                style="background-image: url('image.avif'); background-size: cover; background-position: center;">
+                <div class="card-overlay"></div>
+                <div class="workout-content">
+                    <div class="session-badge">TODAY'S SESSION</div>
+                    <h3 class="card-title-white">Full Body Power</h3>
+                    <div class="workout-stats">
+                        <div class="stat-item">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <circle cx="7.5" cy="7.5" r="7" stroke="currentColor" stroke-width="1" />
+                                <path d="M7.5 3v4.5l3 1.8" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <span>45 Min</span>
+                        </div>
+                        <div class="stat-item">
+                            <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+                                <path d="M6 0C3 0 1 2.5 1 5.5c0 3 4 8 5 9 1-1 5-6 5-9 0-3-2-5.5-5-5.5z"
+                                    stroke="currentColor" stroke-width="1.2" />
+                            </svg>
+                            <span>420 kcal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Burn Progress Ring -->
+            <div class="card card-burn">
+                <div class="burn-label">Daily Burn</div>
+                <div class="progress-ring">
+                    <svg class="progress-ring-svg" width="128" height="128" viewBox="0 0 128 128">
+                        <circle class="progress-ring-circle" cx="64" cy="64" r="56" />
+                    </svg>
+                    <div class="progress-text">
+                        <div class="progress-value">1,840</div>
+                        <div class="progress-goal">/ 2,400 kcal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI Summary Card -->
+            <div class="card card-bmi">
+                <div class="card-header">
+                    <span class="card-label">BMI Index</span>
+                    <div class="info-icon" title="Calculate BMI">
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+                            <text x="6.5" y="7.5" font-size="8" font-weight="bold" text-anchor="middle"
+                                fill="currentColor">i</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bmi-content">
+                    <div class="bmi-value">22.4</div>
+                    <div class="bmi-status">Healthy</div>
+                    <div class="gauge-bar">
+                        <div class="gauge-fill"></div>
+                        <div class="gauge-slider"></div>
+                    </div>
+                    <div class="gauge-labels">
+                        <span>18.5</span>
+                        <span>25.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water/Hydration Tracker -->
+            <div class="card card-hydration">
+                <div class="hydration-info">
+                    <div>
+                        <div class="card-label">Hydration</div>
+                        <div class="hydration-value">1.5 <span class="unit">Liters</span></div>
+                        <p class="hydration-goal">6 of 8 glasses daily goal</p>
+                    </div>
+                    <div class="water-glasses">
+                        <div class="glass glass-full"></div>
+                        <div class="glass glass-full"></div>
+                        <div class="glass glass-full"></div>
+                        <div class="glass glass-full"></div>
+                        <div class="glass glass-full"></div>
+                        <div class="glass glass-full"></div>
+                        <div class="glass"></div>
+                        <div class="glass"></div>
+                        <button class="glass-add">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Steps Card -->
+            <div class="card card-steps">
+                <div class="card-header">
+                    <span class="card-label">Daily Steps</span>
+                    <svg width="13" height="22" viewBox="0 0 13 22" fill="none">
+                        <path
+                            d="M2 20c0 1.1.9 2 2 2s2-.9 2-2-1-2-2-2-2 .9-2 2zm8-15c-1.1 0-2 .9-2 2v5l-4 4-2-2v-3c0-1.1-.9-2-2-2s-2 .9-2 2v5l6 6 6-6v-9c0-1.1-.9-2-2-2z"
+                            fill="currentColor" />
+                    </svg>
+                </div>
+                <div class="steps-value">8,432</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="steps-goal">75% of 10k goal</div>
+            </div>
+
+            <!-- Activity Intensity Chart -->
+            <div class="card card-chart">
+                <div class="chart-header">
+                    <h3 class="chart-title">Activity Intensity</h3>
+                    <div class="chart-period">
+                        <span>This Week</span>
+                        <svg width="5" height="5" viewBox="0 0 5 5" fill="none">
+                            <circle cx="2.5" cy="2.5" r="1.5" fill="currentColor" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="bar-chart">
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 60%;"></div>
+                        <label>Sun</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 75%;"></div>
+                        <label>Mon</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 50%;"></div>
+                        <label>Tue</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 85%;"></div>
+                        <label>Wed</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 45%;"></div>
+                        <label>Thu</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 70%;"></div>
+                        <label>Fri</label>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 55%;"></div>
+                        <label>Sat</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Card -->
+            <div class="card card-notifications">
+                <div class="notifications-header">Recent Alerts</div>
+                <div class="notifications-list">
+                    <div class="notification-item">
+                        <div class="notification-icon cyan">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path
+                                    d="M7.5 1C4 1 1 4 1 7.5S4 14 7.5 14 14 11 14 7.5 11 1 7.5 1zm0 12c-2.5 0-4.5-2-4.5-4.5S5 4 7.5 4s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"
+                                    fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">New Personal Record!</div>
+                            <div class="notification-desc">Deadlift max increased by 10lbs.</div>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon blue">
+                            <svg width="13" height="17" viewBox="0 0 13 17" fill="none">
+                                <path
+                                    d="M6.5 1C3 1 1 3 1 5.5v6c0 2.5 2 4.5 5.5 4.5s5.5-2 5.5-4.5v-6c0-2.5-2-4.5-5.5-4.5zm0 12c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"
+                                    fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">Hydration Reminder</div>
+                            <div class="notification-desc">Don't forget to drink water after your session.</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-view-all">View All</button>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-top">
+                <div class="footer-brand">FitFusion</div>
+                <div class="footer-copyright">© 2026 FitFusion Smart Fitness. All rights reserved.</div>
+            </div>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#cookies">Cookie Policy</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#careers">Careers</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal Panel -->
+    <div id="settingsPanel" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>⚙️ Dashboard Settings</h2>
+
+            <div class="setting-item">
+                <label for="darkModeToggle">Dark Mode</label>
+                <input type="checkbox" id="darkModeToggle">
+            </div>
+
+            <div class="setting-item">
+                <label for="stepGoal">Step Goal</label>
+                <input type="number" id="stepGoal" placeholder="10000" value="10000">
+            </div>
+
+            <div class="setting-item">
+                <label for="burnGoalInput">Burn Goal (kcal)</label>
+                <input type="number" id="burnGoalInput" placeholder="2400" value="2400">
+            </div>
+
+            <div class="modal-actions">
+                <button id="closeSettings" class="btn btn-secondary">Cancel</button>
+                <button id="saveSettings" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./dashboard.js"></script>
+</body>
+
+</html>
