@@ -73,8 +73,7 @@
     }
   });
 
-  /* Demo-disabled action buttons: tooltip appears on CLICK (not hover), then auto-hides.
-     Clicking also keeps the modal open and gives a tiny shake so it's clear nothing happened. */
+  /* Demo-disabled action buttons: tooltip appears on CLICK (not hover), then auto-hides. */
   function wireDisabledAction(id){
     const el = document.getElementById(id);
     if(!el) return;
@@ -90,7 +89,6 @@
       );
 
       if(wrap){
-        // hide any other open demo-tooltips first
         document.querySelectorAll('.tooltip-wrap.show-tooltip').forEach(w=>{
           if(w !== wrap) w.classList.remove('show-tooltip');
         });
@@ -180,30 +178,26 @@
     }
   });
 
-  /* ---------------- EXERCISE LIBRARY (image + name cards, wired to Filters) ---------------- */
+  /* ---------------- EXERCISE LIBRARY DATA & RENDERING ---------------- */
   const EXERCISE_LIBRARY = [
-    { name:'Plank Hold',            seed:'plank-hold',            level:'Beginner',     type:'Strength', goal:'General Fitness',   duration:'Under 15 min', muscle:['Core'],       equipment:'No Equipment',     location:'Home',     calories:'Under 200 kcal' },
-    { name:'Mountain Climbers',     seed:'mountain-climbers',     level:'Intermediate', type:'Cardio',   goal:'Lose Fat',          duration:'Under 15 min', muscle:['Core'],       equipment:'No Equipment',     location:'Home',     calories:'200–400 kcal' },
-    { name:'Barbell Bicep Curl',    seed:'barbell-bicep-curl',    level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Biceps'],     equipment:'Barbell',          location:'Gym',      calories:'200–400 kcal' },
-    { name:'Hammer Curl',           seed:'hammer-curl',           level:'Beginner',     type:'Strength', goal:'Build Muscle',      duration:'Under 15 min', muscle:['Biceps'],     equipment:'Dumbbells',        location:'Gym',      calories:'Under 200 kcal' },
-    { name:'Tricep Dips',           seed:'tricep-dips',           level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Triceps'],    equipment:'No Equipment',     location:'Home',     calories:'200–400 kcal' },
-    { name:'Bulgarian Split Squat', seed:'bulgarian-split-squat', level:'Advanced',     type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Legs'],       equipment:'Dumbbells',        location:'Gym',      calories:'400–600 kcal' },
-    { name:'Walking Lunges',        seed:'walking-lunges',        level:'Beginner',     type:'Cardio',   goal:'Improve Endurance', duration:'15–30 min',    muscle:['Legs'],       equipment:'No Equipment',     location:'Outdoors', calories:'200–400 kcal' },
-    { name:'Lat Pulldown',          seed:'lat-pulldown',          level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Lat / Back'], equipment:'Resistance Bands', location:'Gym',      calories:'200–400 kcal' },
-    { name:'Pull-Ups',              seed:'pull-ups',              level:'Advanced',     type:'Strength', goal:'Build Muscle',      duration:'Under 15 min', muscle:['Lat / Back'], equipment:'No Equipment',     location:'Gym',      calories:'200–400 kcal' },
-    { name:'Shoulder Press',        seed:'shoulder-press',        level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Shoulders'],  equipment:'Dumbbells',        location:'Gym',      calories:'200–400 kcal' },
-    { name:'Kettlebell Swing',      seed:'kettlebell-swing',      level:'Intermediate', type:'HIIT',     goal:'Improve Endurance', duration:'15–30 min',    muscle:['Legs'],       equipment:'Kettlebell',       location:'Gym',      calories:'400–600 kcal' },
-    { name:'Push-Ups',              seed:'push-ups',              level:'Beginner',     type:'Strength', goal:'General Fitness',   duration:'Under 15 min', muscle:['Chest'],      equipment:'No Equipment',     location:'Home',     calories:'Under 200 kcal' }
+    { name:'Plank Hold',            image:'https://images.pexels.com/photos/3076509/pexels-photo-3076509.jpeg?auto=compress&cs=tinysrgb&w=500',            level:'Beginner',     type:'Strength', goal:'General Fitness',   duration:'Under 15 min', muscle:['Core'],       equipment:'No Equipment',     location:'Home',     calories:'Under 200 kcal' },
+    { name:'Mountain Climbers',     image:'https://images.pexels.com/photos/4761352/pexels-photo-4761352.jpeg?auto=compress&cs=tinysrgb&w=500',     level:'Intermediate', type:'Cardio',   goal:'Lose Fat',          duration:'Under 15 min', muscle:['Core'],       equipment:'No Equipment',     location:'Home',     calories:'200–400 kcal' },
+    { name:'Barbell Bicep Curl',    image:'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=500',    level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Biceps'],     equipment:'Barbell',          location:'Gym',      calories:'200–400 kcal' },
+    { name:'Hammer Curl',           image:'https://images.pexels.com/photos/1552106/pexels-photo-1552106.jpeg?auto=compress&cs=tinysrgb&w=500',           level:'Beginner',     type:'Strength', goal:'Build Muscle',      duration:'Under 15 min', muscle:['Biceps'],     equipment:'Dumbbells',        location:'Gym',      calories:'Under 200 kcal' },
+    { name:'Tricep Dips',           image:'https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&cs=tinysrgb&w=500',           level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Triceps'],    equipment:'No Equipment',     location:'Home',     calories:'200–400 kcal' },
+    { name:'Bulgarian Split Squat', image:'https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg?auto=compress&cs=tinysrgb&w=500', level:'Advanced',     type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Legs'],       equipment:'Dumbbells',        location:'Gym',      calories:'400–600 kcal' },
+    { name:'Walking Lunges',        image:'https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=500',        level:'Beginner',     type:'Cardio',   goal:'Improve Endurance', duration:'15–30 min',    muscle:['Legs'],       equipment:'No Equipment',     location:'Outdoors', calories:'200–400 kcal' },
+    { name:'Lat Pulldown',          image:'https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=500',          level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Lat / Back'], equipment:'Resistance Bands', location:'Gym',      calories:'200–400 kcal' },
+    { name:'Pull-Ups',              image:'https://images.pexels.com/photos/416809/pexels-photo-416809.jpeg?auto=compress&cs=tinysrgb&w=500',              level:'Advanced',     type:'Strength', goal:'Build Muscle',      duration:'Under 15 min', muscle:['Lat / Back'], equipment:'No Equipment',     location:'Gym',      calories:'200–400 kcal' },
+    { name:'Shoulder Press',        image:'https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=500',        level:'Intermediate', type:'Strength', goal:'Build Muscle',      duration:'15–30 min',    muscle:['Shoulders'],  equipment:'Dumbbells',        location:'Gym',      calories:'200–400 kcal' },
+    { name:'Kettlebell Swing',      image:'https://images.pexels.com/photos/4753928/pexels-photo-4753928.jpeg?auto=compress&cs=tinysrgb&w=500',      level:'Intermediate', type:'HIIT',     goal:'Improve Endurance', duration:'15–30 min',    muscle:['Legs'],       equipment:'Kettlebell',       location:'Gym',      calories:'400–600 kcal' },
+    { name:'Push-Ups',              image:'https://images.pexels.com/photos/176782/pexels-photo-176782.jpeg?auto=compress&cs=tinysrgb&w=500',              level:'Beginner',     type:'Strength', goal:'General Fitness',   duration:'Under 15 min', muscle:['Chest'],      equipment:'No Equipment',     location:'Home',     calories:'Under 200 kcal' }
   ];
 
   const exerciseGrid = document.getElementById('exerciseGrid');
   const exerciseEmpty = document.getElementById('exerciseEmpty');
   const libraryCount = document.getElementById('libraryCount');
 
-  function exerciseImageUrl(seed){
-    return 'https://images.pexels.com/photos/4761352/pexels-photo-4761352.jpeg' + encodeURIComponent(seed) + '/500/375';
-  }
-  
   function renderExercises(list){
     if(!exerciseGrid) return;
 
@@ -216,13 +210,13 @@
       exerciseEmpty.hidden = true;
       exerciseGrid.innerHTML = list.map(ex =>
         '<div class="exercise-card">' +
-          '<div class="exercise-thumb"><img src="' + exerciseImageUrl(ex.seed) + '" alt="' + ex.name + '" loading="lazy"></div>' +
+          '<div class="exercise-thumb"><img src="' + ex.image + '" alt="' + escapeHtml(ex.name) + '" loading="lazy"></div>' +
           '<div class="exercise-info">' +
-            '<h4>' + ex.name + '</h4>' +
+            '<h4>' + escapeHtml(ex.name) + '</h4>' +
             '<div class="exercise-tags">' +
-              '<span class="level">' + ex.level + '</span>' +
-              '<span>' + ex.muscle.join(' / ') + '</span>' +
-              '<span>' + ex.duration + '</span>' +
+              '<span class="level">' + escapeHtml(ex.level) + '</span>' +
+              '<span>' + escapeHtml(ex.muscle.join(' / ')) + '</span>' +
+              '<span>' + escapeHtml(ex.duration) + '</span>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -311,7 +305,7 @@
 
   renderExercises(EXERCISE_LIBRARY);
 
-  /* ---------------- WORKOUT TIMER (manual start/pause/reset) ---------------- */
+  /* ---------------- WORKOUT TIMER ---------------- */
   const TOTAL_SECONDS = 45 * 60;
   const RADIUS = 84;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -329,50 +323,51 @@
   const resetBtn = document.getElementById('resetBtn');
   const statDuration = document.getElementById('statDuration');
 
-  ringProgress.setAttribute('stroke-dasharray', CIRCUMFERENCE.toFixed(1));
-  ringProgress.setAttribute('stroke-dashoffset', '0');
+  if(ringProgress){
+    ringProgress.setAttribute('stroke-dasharray', CIRCUMFERENCE.toFixed(1));
+    ringProgress.setAttribute('stroke-dashoffset', '0');
+  }
 
   let remaining = TOTAL_SECONDS;
   let running = false;
   let intervalId = null;
 
-  /* MIN and SEC are shown at the same time, always, both live-updating */
   function formatRing(secondsLeft){
     const mins = Math.floor(secondsLeft / 60);
     const secs = secondsLeft % 60;
-    ringValue.textContent = String(mins).padStart(2, '0');
-    ringSub.textContent = 'MIN';
-    ringValueSec.textContent = String(secs).padStart(2, '0');
-    ringSubSec.textContent = 'SEC';
+    if(ringValue) ringValue.textContent = String(mins).padStart(2, '0');
+    if(ringSub) ringSub.textContent = 'MIN';
+    if(ringValueSec) ringValueSec.textContent = String(secs).padStart(2, '0');
+    if(ringSubSec) ringSubSec.textContent = 'SEC';
   }
 
   function updateRing(){
     const fraction = remaining / TOTAL_SECONDS;
     const offset = CIRCUMFERENCE * (1 - fraction);
-    ringProgress.setAttribute('stroke-dashoffset', offset.toFixed(1));
+    if(ringProgress) ringProgress.setAttribute('stroke-dashoffset', offset.toFixed(1));
     formatRing(remaining);
     const minsLeft = Math.ceil(remaining / 60);
-    statDuration.textContent = minsLeft + 'm';
+    if(statDuration) statDuration.textContent = minsLeft + 'm';
   }
 
   function tick(){
     if(remaining <= 0){
       stopTimer();
-      timerStatus.textContent = 'Workout complete 🎉';
-      timerDot.classList.remove('live');
+      if(timerStatus) timerStatus.textContent = 'Workout complete 🎉';
+      if(timerDot) timerDot.classList.remove('live');
       return;
     }
     remaining -= 1;
     updateRing();
-    timerStatus.textContent = 'Session in progress…';
+    if(timerStatus) timerStatus.textContent = 'Session in progress…';
   }
 
   function startTimer(){
     if(running) return;
     running = true;
-    timerDot.classList.add('live');
-    startBtnLabel.innerHTML = 'Resume<br>Workout';
-    timerStatus.textContent = 'Session in progress…';
+    if(timerDot) timerDot.classList.add('live');
+    if(startBtnLabel) startBtnLabel.innerHTML = 'Resume<br>Workout';
+    if(timerStatus) timerStatus.textContent = 'Session in progress…';
     intervalId = setInterval(tick, 1000);
   }
 
@@ -380,8 +375,8 @@
     if(!running) return;
     running = false;
     clearInterval(intervalId);
-    timerDot.classList.remove('live');
-    timerStatus.textContent = 'Paused';
+    if(timerDot) timerDot.classList.remove('live');
+    if(timerStatus) timerStatus.textContent = 'Paused';
   }
 
   function stopTimer(){
@@ -393,34 +388,40 @@
     stopTimer();
     remaining = TOTAL_SECONDS;
     updateRing();
-    startBtnLabel.innerHTML = 'Start<br>Workout';
-    timerDot.classList.remove('live');
-    timerStatus.textContent = 'Ready when you are';
+    if(startBtnLabel) startBtnLabel.innerHTML = 'Start<br>Workout';
+    if(timerDot) timerDot.classList.remove('live');
+    if(timerStatus) timerStatus.textContent = 'Ready when you are';
   }
 
-  startBtn.addEventListener('click', ()=>{
-    if(remaining <= 0){ resetTimer(); return; }
-    if(running){
-      pauseTimer();
-      startBtnLabel.innerHTML = 'Resume<br>Workout';
-    } else {
-      startTimer();
-    }
-  });
+  if(startBtn){
+    startBtn.addEventListener('click', ()=>{
+      if(remaining <= 0){ resetTimer(); return; }
+      if(running){
+        pauseTimer();
+        if(startBtnLabel) startBtnLabel.innerHTML = 'Resume<br>Workout';
+      } else {
+        startTimer();
+      }
+    });
+  }
 
-  pauseBtn.addEventListener('click', ()=>{
-    if(running){
-      pauseTimer();
-    } else if(remaining < TOTAL_SECONDS && remaining > 0){
-      startTimer();
-    } else {
+  if(pauseBtn){
+    pauseBtn.addEventListener('click', ()=>{
+      if(running){
+        pauseTimer();
+      } else if(remaining < TOTAL_SECONDS && remaining > 0){
+        startTimer();
+      } else {
+        resetTimer();
+      }
+    });
+  }
+
+  if(resetBtn){
+    resetBtn.addEventListener('click', ()=>{
       resetTimer();
-    }
-  });
-
-  resetBtn.addEventListener('click', ()=>{
-    resetTimer();
-  });
+    });
+  }
 
   updateRing();
 })();
