@@ -17,7 +17,6 @@ body {
 /* ==========================================================================
    SIDEBAR & NAVIGATION
    ========================================================================== */
-/* Sidebar Container */
 .side-nav {
     width: 250px;
     height: 100vh;
@@ -25,7 +24,6 @@ body {
     top: 0;
     left: 0;
     background-color: #f4f6fb;
-    /* Light soft blue-grey matching the page background */
     border-right: 1px solid #e2e8f0;
     display: flex;
     flex-direction: column;
@@ -34,7 +32,6 @@ body {
     z-index: 1000;
 }
 
-/* Brand Header Spacing */
 .nav-header {
     margin-bottom: 36px;
     padding-left: 12px;
@@ -44,7 +41,6 @@ body {
     font-size: 22px;
     font-weight: 800;
     color: #2563eb;
-    /* Primary brand blue */
     margin: 0;
     letter-spacing: -0.3px;
 }
@@ -58,16 +54,13 @@ body {
     margin-top: 6px;
 }
 
-/* Navigation Links Container */
 .nav-links {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    /* Extra breathing room between items */
     flex: 1;
 }
 
-/* Individual Links */
 .nav-link {
     display: flex;
     align-items: center;
@@ -79,6 +72,7 @@ body {
     font-size: 15px;
     font-weight: 600;
     transition: all 0.2s ease-in-out;
+    white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -86,24 +80,19 @@ body {
     background-color: #e2e8f0;
 }
 
-/* Active Link State */
 .nav-link.active {
     background-color: #2563eb;
-    /* Vibrant primary blue */
     color: #ffffff;
     font-weight: 600;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-    /* Subtle glowing shadow */
 }
 
-/* SVG Icons */
 .nav-icon {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
 }
 
-/* Bottom Footer & Premium Button */
 .nav-footer {
     margin-top: auto;
     padding-top: 20px;
@@ -133,12 +122,10 @@ body {
    MAIN CONTENT & NAVBAR
    ========================================================================== */
 .main-content {
-    margin-left: 260px;
-    /* Same width as .side-nav */
-    padding: 32px;
+    margin-left: 250px;
+    padding: 0;
     flex: 1;
     min-width: 0;
-    /* Prevents flex items from overflowing layout */
 }
 
 .navbar {
@@ -187,7 +174,6 @@ body {
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
 }
 
 .btn-add {
@@ -223,7 +209,6 @@ body {
     text-align: center;
 }
 
-/* CIRCLE PROGRESS */
 .circle-progress {
     width: 120px;
     height: 120px;
@@ -255,7 +240,6 @@ body {
     margin-top: 8px;
 }
 
-/* GOALS LIST */
 .goals-list {
     display: flex;
     flex-direction: column;
@@ -342,7 +326,7 @@ body {
 }
 
 /* ==========================================================================
-   TRACKER CARDS (HYDRATION & WORKOUT)
+   TRACKER CARDS
    ========================================================================== */
 .hydration-card,
 .workout-card {
@@ -428,7 +412,6 @@ body {
     opacity: 0.8;
 }
 
-/* DIAL WIDGET */
 .water-dial {
     width: 140px;
     height: 140px;
@@ -462,10 +445,10 @@ body {
 }
 
 /* ==========================================================================
-   MEDIA QUERIES (RESPONSIVE BREAKPOINTS)
+   RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
-/* 1. TABLET & LAPTOP SCREEN BREAKPOINT (<= 1024px) */
+/* 1. TABLET & SMALL LAPTOPS (<= 1024px) */
 @media screen and (max-width: 1024px) {
     .goals-grid {
         grid-template-columns: 1fr;
@@ -476,30 +459,36 @@ body {
     }
 }
 
-/* 2. TABLET SMALL & MOBILE HORIZONTAL (<= 768px) */
+/* 2. TABLETS & MOBILE DEVICES (<= 768px) */
 @media screen and (max-width: 768px) {
     body {
         flex-direction: column;
     }
 
-    /* Convert Sidebar into Top Horizontal Scroll Navigation */
-    .sidebar {
+    /* Transform Fixed Sidebar to Top Header Nav */
+    .side-nav {
         width: 100%;
         height: auto;
         position: relative;
         border-right: none;
-        border-bottom: 1px solid #E2E8F0;
+        border-bottom: 1px solid #e2e8f0;
         padding: 16px 20px;
+    }
+
+    .nav-header {
+        margin-bottom: 12px;
+        padding-left: 0;
     }
 
     .nav-links {
         flex-direction: row;
         overflow-x: auto;
-        margin-top: 16px;
         padding-bottom: 8px;
+        gap: 8px;
         -webkit-overflow-scrolling: touch;
     }
 
+    /* Custom horizontal scrollbar styling */
     .nav-links::-webkit-scrollbar {
         height: 4px;
     }
@@ -509,8 +498,19 @@ body {
         border-radius: 4px;
     }
 
-    .btn-upgrade {
-        margin-top: 12px;
+    .nav-link {
+        padding: 8px 14px;
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .nav-footer {
+        display: none;
+        /* Hidden on mobile header to save space */
+    }
+
+    .main-content {
+        margin-left: 0;
         width: 100%;
     }
 
@@ -528,7 +528,7 @@ body {
         flex-direction: column-reverse;
         align-items: center;
         text-align: center;
-        padding: 20px;
+        padding: 24px 20px;
     }
 
     .hydration-info,
@@ -549,7 +549,7 @@ body {
     }
 }
 
-/* 3. MOBILE PHONES (<= 480px) */
+/* 3. SMALL MOBILE PHONES (<= 480px) */
 @media screen and (max-width: 480px) {
     .navbar {
         flex-direction: column;
@@ -573,10 +573,9 @@ body {
         width: 100%;
     }
 
-    /* Stack Goal Items Vertically */
     .goal-item {
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start;
         gap: 12px;
     }
 

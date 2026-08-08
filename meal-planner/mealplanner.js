@@ -19,7 +19,7 @@ function recipe({
   return {
     id, name, desc, img,
     time: `${time} min`,
-diff,
+    diff,
     category,
     calories: `${calories} kcal`,
     protein: `${protein}g`,
@@ -41,7 +41,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
     time: 20, diff: 'Easy', calories: 350, protein: 38, carbs: 8, fat: 18,
     highProtein: true, lowCarb: true, vegetarian: false,
-    ingredients: ['150g chicken breast', '2 cups mixed salad greens', '1/2 avocado', '1 tbsp lemon juice', '1 tbsp olive oil', 'Cherry tomatoes'], 
+    ingredients: ['150g chicken breast', '2 cups mixed salad greens', '1/2 avocado', '1 tbsp lemon juice', '1 tbsp olive oil', 'Cherry tomatoes'],
     instructions: ['Season chicken with salt, pepper and olive oil.', 'Grill for 6-7 minutes per side until cooked.', 'Toss greens, avocado and tomatoes with lemon vinaigrette.', 'Slice chicken and arrange on top of the salad.']
   }),
   recipe({
@@ -50,16 +50,16 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
     time: 25, diff: 'Intermediate', calories: 540, protein: 42, carbs: 58, fat: 16,
     highProtein: true, lowCarb: false, vegetarian: false,
-    ingredients: ['180g salmon fillet', '1 cup cooked rice', '1/2 cup broccoli', '2 tbsp low-sodium teriyaki sauce', '1 tsp sesame seeds'], 
+    ingredients: ['180g salmon fillet', '1 cup cooked rice', '1/2 cup broccoli', '2 tbsp low-sodium teriyaki sauce', '1 tsp sesame seeds'],
     instructions: ['Brush salmon with teriyaki sauce.', 'Bake at 190°C for 12-15 minutes.', 'Steam broccoli until tender.', 'Serve salmon over rice with broccoli and sesame seeds.']
   }),
   recipe({
     id: 'avocado-toast', name: 'Avocado Toast', category: 'Breakfast',
     desc: 'Sourdough toast topped with smashed avocado, chili flakes and poached egg.',
-    img: 'https://images.unsplash.com/photo-1603046891744-1f76eb10aec4?auto=format&fit=crop&w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
     time: 10, diff: 'Easy', calories: 320, protein: 11, carbs: 26, fat: 19,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['2 slices whole-grain bread', '1 ripe avocado', '1 egg', 'Chili flakes', 'Lemon juice', 'Salt & pepper'], 
+    ingredients: ['2 slices whole-grain bread', '1 ripe avocado', '1 egg', 'Chili flakes', 'Lemon juice', 'Salt & pepper'],
     instructions: ['Toast the bread until crispy.', 'Mash avocado with lemon, salt and pepper.', 'Poach an egg to your liking.', 'Spread avocado on toast and top with the egg and chili flakes.']
   }),
   recipe({
@@ -68,7 +68,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
     time: 5, diff: 'Easy', calories: 280, protein: 20, carbs: 32, fat: 6,
     highProtein: true, lowCarb: false, vegetarian: true,
-    ingredients: ['1 cup Greek yogurt', '1/2 cup granola', '1/2 cup fresh berries', '1 tsp honey'], 
+    ingredients: ['1 cup Greek yogurt', '1/2 cup granola', '1/2 cup fresh berries', '1 tsp honey'],
     instructions: ['Spoon a layer of yogurt into a glass.', 'Add granola and a layer of berries.', 'Repeat layers and finish with a honey drizzle.']
   }),
   recipe({
@@ -77,7 +77,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
     time: 25, diff: 'Easy', calories: 420, protein: 14, carbs: 62, fat: 14,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['1 cup cooked quinoa', '1 cup roasted vegetables', '1/2 cup chickpeas', '1 tbsp tahini', 'Lemon juice'], 
+    ingredients: ['1 cup cooked quinoa', '1 cup roasted vegetables', '1/2 cup chickpeas', '1 tbsp tahini', 'Lemon juice'],
     instructions: ['Roast vegetables with olive oil at 200°C for 20 minutes.', 'Combine quinoa, vegetables and chickpeas.', 'Whisk tahini with lemon juice and water.', 'Dress the bowl and serve warm.']
   }),
   recipe({
@@ -86,7 +86,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
     time: 10, diff: 'Easy', calories: 310, protein: 12, carbs: 55, fat: 6,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['1/2 cup rolled oats', '1 cup milk', '1/2 banana', '1/2 apple', '1 tsp cinnamon'], 
+    ingredients: ['1/2 cup rolled oats', '1 cup milk', '1/2 banana', '1/2 apple', '1 tsp cinnamon'],
     instructions: ['Simmer oats with milk for 5-7 minutes.', 'Slice banana and apple.', 'Top oatmeal with fruit and a sprinkle of cinnamon.']
   }),
   recipe({
@@ -95,7 +95,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
     time: 15, diff: 'Easy', calories: 290, protein: 12, carbs: 40, fat: 9,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['1 cup boiled chickpeas', '1/2 cucumber', '1 tomato', '1/4 red onion', '2 tbsp olive oil', 'Lemon juice'], 
+    ingredients: ['1 cup boiled chickpeas', '1/2 cucumber', '1 tomato', '1/4 red onion', '2 tbsp olive oil', 'Lemon juice'],
     instructions: ['Chop cucumber, tomato and onion.', 'Combine with chickpeas in a bowl.', 'Whisk olive oil, lemon, salt and pepper.', 'Toss well and chill before serving.']
   }),
   recipe({
@@ -104,7 +104,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1539136788836-5699e78bfc75?auto=format&fit=crop&w=800&q=80',
     time: 30, diff: 'Intermediate', calories: 460, protein: 40, carbs: 45, fat: 12,
     highProtein: true, lowCarb: false, vegetarian: false,
-    ingredients: ['160g chicken breast', '3/4 cup brown rice', '1 cup steamed spinach', '1 tsp olive oil', 'Herbs & spices'], 
+    ingredients: ['160g chicken breast', '3/4 cup brown rice', '1 cup steamed spinach', '1 tsp olive oil', 'Herbs & spices'],
     instructions: ['Cook brown rice according to package.', 'Season and grill chicken for 6-7 minutes per side.', 'Steam spinach until wilted.', 'Serve chicken over rice with spinach on the side.']
   }),
   recipe({
@@ -113,7 +113,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
     time: 12, diff: 'Easy', calories: 210, protein: 24, carbs: 5, fat: 9,
     highProtein: true, lowCarb: true, vegetarian: true,
-    ingredients: ['4 egg whites', '1/2 cup spinach', '1/4 cup diced tomato', '1 tbsp feta', 'Salt & pepper'], 
+    ingredients: ['4 egg whites', '1/2 cup spinach', '1/4 cup diced tomato', '1 tbsp feta', 'Salt & pepper'],
     instructions: ['Whisk egg whites with a pinch of salt.', 'Pour into a heated, greased pan.', 'Add spinach and tomato, cook until set.', 'Add feta and fold in half before serving.']
   }),
   recipe({
@@ -122,7 +122,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80',
     time: 8, diff: 'Easy', calories: 340, protein: 8, carbs: 68, fat: 5,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['1 frozen banana', '1 cup frozen berries', '1/2 cup milk', 'Granola', 'Chia seeds'], 
+    ingredients: ['1 frozen banana', '1 cup frozen berries', '1/2 cup milk', 'Granola', 'Chia seeds'],
     instructions: ['Blend banana, berries and milk until thick.', 'Pour into a bowl.', 'Top with granola, seeds and fresh fruit.']
   }),
   recipe({
@@ -131,7 +131,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
     time: 20, diff: 'Easy', calories: 430, protein: 22, carbs: 44, fat: 18,
     highProtein: true, lowCarb: false, vegetarian: true,
-    ingredients: ['150g paneer', '1 whole-wheat wrap', '1/2 cup sliced veggies', '2 tbsp mint chutney', 'Olive oil'], 
+    ingredients: ['150g paneer', '1 whole-wheat wrap', '1/2 cup sliced veggies', '2 tbsp mint chutney', 'Olive oil'],
     instructions: ['Grill paneer cubes until golden.', 'Warm the wrap.', 'Spread chutney, add paneer and veggies.', 'Roll tightly and slice in half.']
   }),
   recipe({
@@ -140,7 +140,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
     time: 30, diff: 'Easy', calories: 180, protein: 6, carbs: 30, fat: 4,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['2 cups mixed vegetables', '4 cups vegetable stock', '1 onion', '2 cloves garlic', 'Herbs & spices'], 
+    ingredients: ['2 cups mixed vegetables', '4 cups vegetable stock', '1 onion', '2 cloves garlic', 'Herbs & spices'],
     instructions: ['Sauté onion and garlic in a pot.', 'Add vegetables and stock.', 'Simmer for 20 minutes.', 'Blend partially and season to taste.']
   }),
   recipe({
@@ -149,7 +149,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
     time: 20, diff: 'Intermediate', calories: 380, protein: 22, carbs: 28, fat: 20,
     highProtein: true, lowCarb: false, vegetarian: true,
-    ingredients: ['200g firm tofu', '2 cups stir-fry vegetables', '2 tbsp soy sauce', '1 tsp sesame oil', 'Ginger & garlic'], 
+    ingredients: ['200g firm tofu', '2 cups stir-fry vegetables', '2 tbsp soy sauce', '1 tsp sesame oil', 'Ginger & garlic'],
     instructions: ['Press and cube the tofu.', 'Pan-fry until golden and crispy.', 'Stir-fry vegetables with garlic and ginger.', 'Add tofu back with soy sauce and toss.']
   }),
   recipe({
@@ -158,7 +158,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=800&q=80',
     time: 8, diff: 'Easy', calories: 350, protein: 26, carbs: 38, fat: 10,
     highProtein: true, lowCarb: false, vegetarian: false,
-    ingredients: ['2 slices whole-grain bread', '100g turkey slices', 'Lettuce & tomato', '1 tbsp mustard'], 
+    ingredients: ['2 slices whole-grain bread', '100g turkey slices', 'Lettuce & tomato', '1 tbsp mustard'],
     instructions: ['Toast the bread.', 'Layer turkey, lettuce and tomato.', 'Spread mustard and close the sandwich.', 'Slice diagonally and serve.']
   }),
   recipe({
@@ -167,7 +167,7 @@ const HEALTHY_RECIPES = [
     img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80',
     time: 18, diff: 'Easy', calories: 450, protein: 16, carbs: 70, fat: 11,
     highProtein: false, lowCarb: false, vegetarian: true,
-    ingredients: ['1 cup whole-grain pasta', '2 cups spinach', '2 cloves garlic', '2 tbsp parmesan', '1 tbsp olive oil'], 
+    ingredients: ['1 cup whole-grain pasta', '2 cups spinach', '2 cloves garlic', '2 tbsp parmesan', '1 tbsp olive oil'],
     instructions: ['Boil pasta until al dente.', 'Sauté garlic in olive oil.', 'Add spinach until wilted.', 'Toss with pasta and top with parmesan.']
   })
 ];
