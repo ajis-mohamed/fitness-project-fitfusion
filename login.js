@@ -1,28 +1,23 @@
-// toggle elements
 const login = document.querySelector(".login");
 const signup = document.querySelector(".signup");
 const name = document.querySelector(".name");
 const loginButton = document.querySelector(".loginButton");
 
-// login validation
 const nameInput = document.querySelector(".nameinput");
 const emailInput = document.querySelector(".emailinput");
 const passwordInput = document.querySelector(".passwordinput");
 
-// error message
 const nameError = document.querySelector(".nameerror");
 const emailError = document.querySelector(".emailerror");
 const passwordError = document.querySelector(".passworderror");
 
-// email check regex
 const emailCheck = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const nameCheck = /^[a-zA-z]+/;
+const nameCheck = /^[a-zA-Z]+/;
 
 let signupMode = false;
 let nameValid = false;
 let emailValid = false;
 let passwordValid = false;
-
 
 function checkButtonState() {
     if (signupMode === true) {
@@ -56,7 +51,6 @@ function resetForm() {
     checkButtonState();
 }
 
-// Initially disable button
 loginButton.disabled = true;
 
 login.addEventListener("click", function () {
@@ -118,7 +112,7 @@ loginButton.addEventListener("click", function (e) {
 
         if (nameValid === true && emailValid === true && passwordValid === true) {
             alert("Registered successfully!");
-            resetForm();
+            window.location.href = "./dashboard.html";
         }
     } else {
         nameError.style.display = "none";
@@ -128,10 +122,7 @@ loginButton.addEventListener("click", function (e) {
 
         if (emailValid === true && passwordValid === true) {
             alert("Logged in successfully!");
-            resetForm();
+            window.location.href = "./dashboard.html";
         }
     }
 });
-
-
-

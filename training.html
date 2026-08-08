@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitFusion Pro — Workout Planner &amp; Training Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./training.css">
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<div class="ambient-overlay"></div>
+
+<button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h1>FitFusion Pro</h1>
+      <span>ELITE MEMBER</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-link" data-page="dashboard">
+        <span class="nav-emoji" aria-hidden="true">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#heart" class="nav-link" data-page="heart">
+        <span class="nav-emoji" aria-hidden="true">❤️</span>
+        <span>Heart</span>
+      </a>
+      <a href="#training" class="nav-link active" data-page="training">
+        <span class="nav-emoji" aria-hidden="true">🏋️</span>
+        <span>Training</span>
+      </a>
+      <a href="#meal" class="nav-link" data-page="meal">
+        <span class="nav-emoji" aria-hidden="true">🍽️</span>
+        <span>Meal Planner</span>
+      </a>
+      <a href="#analytics" class="nav-link" data-page="analytics">
+        <span class="nav-emoji" aria-hidden="true">📈</span>
+        <span>Analytics</span>
+      </a>
+      <a href="#settings" class="nav-link" data-page="settings">
+        <span class="nav-emoji" aria-hidden="true">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-upgrade" id="openPricingBtn">
+        <span class="nav-emoji" aria-hidden="true">👑</span>
+        <span>Upgrade to Premium</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ TABLET QUICK-NAV (directly accessible, no drawer needed) ============ -->
+  <nav class="tablet-tabbar" id="tabletTabbar" aria-label="Section navigation">
+    <button class="tab-pill active" data-page="training">
+      <span class="nav-emoji" aria-hidden="true">🏋️</span><span>Training</span>
+    </button>
+    <button class="tab-pill" data-page="dashboard">
+      <span class="nav-emoji" aria-hidden="true">📊</span><span>Dashboard</span>
+    </button>
+    <button class="tab-pill" data-page="heart">
+      <span class="nav-emoji" aria-hidden="true">❤️</span><span>Heart</span>
+    </button>
+    <button class="tab-pill" data-page="meal">
+      <span class="nav-emoji" aria-hidden="true">🍽️</span><span>Meal Planner</span>
+    </button>
+    <button class="tab-pill" data-page="analytics">
+      <span class="nav-emoji" aria-hidden="true">📈</span><span>Analytics</span>
+    </button>
+    <button class="tab-pill" data-page="settings">
+      <span class="nav-emoji" aria-hidden="true">⚙️</span><span>Settings</span>
+    </button>
+    <button class="tab-pill upgrade" id="tabletUpgradeBtn">
+      <span class="nav-emoji" aria-hidden="true">👑</span><span>Upgrade to Premium</span>
+    </button>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main-canvas">
+
+    <!-- ===== TRAINING / WORKOUT PLANNER (default page) ===== -->
+    <div class="page-view active" data-page-view="training">
+    <div class="container">
+
+      <!-- header -->
+      <header class="page-header">
+        <div class="heading-group">
+          <h2>Workout Planner</h2>
+          <p>Design your perfect routine.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="exerciseSearch" placeholder="Search exercises..." autocomplete="off">
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+          <button class="btn-filters" id="openFiltersBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="#fff"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="16" cy="12" r="2" fill="#fff"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="#fff"/></svg>
+            <span>Filters</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- bento -->
+      <section class="bento">
+
+        <!-- timer widget -->
+        <div class="timer-widget">
+          <div class="timer-dot" id="timerDot"></div>
+          <div class="timer-label">Current Session</div>
+
+          <div class="timer-ring-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 192 192">
+                <circle class="ring-track" cx="96" cy="96" r="84"></circle>
+                <circle class="ring-progress" id="ringProgress" cx="96" cy="96" r="84"
+                  stroke-dasharray="527.8" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-value" id="ringValue">45</div>
+                <div class="ring-sub" id="ringSub">MIN</div>
+                <div class="ring-value-sec" id="ringValueSec">00</div>
+                <div class="ring-sub-sec" id="ringSubSec">SEC</div>
+              </div>
+            </div>
+            <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="timer-status" id="timerStatus">Ready when you are</div>
+
+          <div class="timer-controls">
+            <button class="btn-pause" id="pauseBtn" aria-label="Pause">
+              <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button class="btn-start" id="startBtn">
+              <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></svg>
+              <span id="startBtnLabel">Start<br>Workout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- featured routine -->
+        <div class="featured-card">
+          <div class="featured-text">
+            <div>
+              <span class="badge">Advanced</span>
+              <h3>High-<br>Intensity<br>Power</h3>
+              <p class="desc">A 45-minute full-body circuit designed to build explosive strength and cardiovascular endurance.</p>
+            </div>
+            <div class="stat-row">
+              <div class="stat">
+                <span class="stat-label">Duration</span>
+                <span class="stat-value" id="statDuration">45m</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Exercises</span>
+                <span class="stat-value" id="statExercises">12</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Est. Cal</span>
+                <span class="stat-value" id="statCal">450</span>
+              </div>
+            </div>
+          </div>
+          <div class="featured-image">
+            <img src="./images/harish deadlift.jpeg" alt="Athlete performing a high-intensity kettlebell exercise">
+            <div class="gradient-fade"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== EXERCISE LIBRARY (image + name cards, wired to Filters) ===== -->
+      <section class="exercise-library" id="exerciseLibrary">
+        <div class="library-header">
+          <div>
+            <h3>Exercise Library</h3>
+            <p id="libraryCount">Showing all exercises</p>
+          </div>
+          <button class="btn-filters" id="openFiltersBtn2">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="#fff"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="16" cy="12" r="2" fill="#fff"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="#fff"/></svg>
+            <span>Filters</span>
+          </button>
+        </div>
+        <div class="exercise-grid" id="exerciseGrid"></div>
+        <div class="exercise-empty" id="exerciseEmpty" hidden>
+          <p>No exercises match those filters.</p>
+          <button class="btn-secondary" id="emptyResetBtn">Reset Filters</button>
+        </div>
+      </section>
+    </div>
+    </div>
+    <!-- ===== /TRAINING ===== -->
+
+    <!-- ===== OTHER SIDEBAR PAGES (placeholder / coming soon) ===== -->
+    <div class="page-view" data-page-view="dashboard">
+      <div class="container empty-container">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h2>Dashboard</h2>
+          <p>Your daily overview — activity rings, streaks, and quick actions — will live here.</p>
+          <span class="empty-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-view" data-page-view="heart">
+      <div class="container empty-container">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          </div>
+          <h2>Heart &amp; Vitals</h2>
+          <p>Heart-rate zones, resting HR trends, and recovery tracking will live here.</p>
+          <span class="empty-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-view" data-page-view="meal">
+      <div class="container empty-container">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v7a3 3 0 0 0 6 0V2M9 9v13M18 2c-2 2-3 4-3 7s1 5 3 5 3-2 3-5-1-5-3-7ZM18 14v8"/></svg>
+          </div>
+          <h2>Meal Planner</h2>
+          <p>Personalized meal suggestions and macro tracking will live here.</p>
+          <span class="empty-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-view" data-page-view="analytics">
+      <div class="container empty-container">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg>
+          </div>
+          <h2>Analytics</h2>
+          <p>Progress charts, volume trends, and performance insights will live here.</p>
+          <span class="empty-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-view" data-page-view="settings">
+      <div class="container empty-container">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+          </div>
+          <h2>Settings</h2>
+          <p>Account, notification, and unit preferences will live here.</p>
+          <span class="empty-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+    <!-- ===== /OTHER PAGES ===== -->
+
+  </main>
+</div>
+
+<!-- ============ FILTERS MODAL ============ -->
+<div class="modal-overlay" id="filtersModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Filters</h3>
+      <button class="modal-close" data-close="filtersModal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-note">Combine any of these filters to narrow the exercise library below.</div>
+
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label>Fitness Level</label>
+          <select id="filterLevel"><option>Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Workout Type</label>
+          <select id="filterType"><option>Any type</option><option>Strength</option><option>Cardio</option><option>HIIT</option><option>Yoga</option><option>Mobility</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Goal</label>
+          <select id="filterGoal"><option>Any goal</option><option>Build Muscle</option><option>Lose Fat</option><option>Improve Endurance</option><option>General Fitness</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Duration</label>
+          <select id="filterDuration"><option>Any duration</option><option>Under 15 min</option><option>15–30 min</option><option>30–45 min</option><option>45+ min</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Muscle Group</label>
+          <select id="filterMuscle"><option>Any muscle group</option><option>Core</option><option>Biceps</option><option>Triceps</option><option>Legs</option><option>Lat / Back</option><option>Shoulders</option><option>Chest</option><option>Full Body</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Equipment</label>
+          <select id="filterEquipment"><option>Any equipment</option><option>No Equipment</option><option>Dumbbells</option><option>Kettlebell</option><option>Resistance Bands</option><option>Barbell</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Workout Location</label>
+          <select id="filterLocation"><option>Anywhere</option><option>Home</option><option>Gym</option><option>Outdoors</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Calories Burn</label>
+          <select id="filterCalories"><option>Any amount</option><option>Under 200 kcal</option><option>200–400 kcal</option><option>400–600 kcal</option><option>600+ kcal</option></select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+        <button class="btn-primary" id="applyFiltersBtn">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRICING MODAL ============ -->
+<div class="modal-overlay" id="pricingModal">
+  <div class="modal-box pricing">
+    <div class="modal-header">
+      <h3>Upgrade to Premium</h3>
+      <button class="modal-close" data-close="pricingModal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-note">This is a demo page. Workout filtering is not available yet and will be added in a future update.</div>
+
+      <div class="plans-grid">
+        <!-- Free -->
+        <div class="plan-card free">
+          <span class="plan-name">Free Plan</span>
+          <div class="plan-price">₹0 <span>/ Month</span></div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic Workout Plans</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>BMI Calculator</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calorie Calculator</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Water Intake Tracker</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Limited Meal Suggestions</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Save up to 5 Workout Plans</li>
+          </ul>
+          <div class="plan-cta tooltip-wrap">
+            <button class="btn-secondary" id="continueFreeBtn">Continue with Free</button>
+            <div class="demo-tooltip">This is a demo page. Workout filtering is not available yet and will be added in a future update.</div>
+          </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card premium">
+          <span class="plan-badge">MOST POPULAR</span>
+          <span class="plan-name">Premium Plan</span>
+          <div class="plan-price">₹99 <span>/ Month</span><small>₹999 / Year</small></div>
+          <ul class="plan-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Free Plan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited Workout Plans</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Personalized Workout &amp; Meal Plans</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI Fitness Coach</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Progress Analytics</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Premium Exercise Videos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ad-Free Experience</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority Support</li>
+          </ul>
+          <div class="plan-cta tooltip-wrap">
+            <button class="btn-primary" id="upgradeNowBtn">Upgrade Now</button>
+            <div class="demo-tooltip">This is a demo page. Workout filtering is not available yet and will be added in a future update.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./training.js"></script>
+</body>
+</html>
